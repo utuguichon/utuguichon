@@ -1,0 +1,239 @@
+/* Variables CSS para Dark Mode Profesional */
+:root {
+    --primary-dark: #1f1f1f; /* Fondo muy oscuro */
+    --secondary-dark: #2a2a2a; /* Elementos oscuros */
+    --accent-color: #00bcd4; /* Cian brillante - Color de acento moderno */
+    --text-light: #f0f0f0; /* Texto claro */
+    --text-secondary: #aaaaaa; /* Texto secundario */
+    --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Estilos Globales y Tipografía */
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    line-height: 1.7;
+    transition: background-color 0.5s ease;
+    /* Aseguramos que las fuentes de Google se carguen */
+    /* (Aunque es mejor ponerlo en el HTML) */
+    font-weight: 400; 
+}
+
+header {
+    background-color: var(--secondary-dark);
+    padding: 50px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--accent-color);
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3.5em;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--accent-color);
+}
+
+header p {
+    font-size: 1.2em;
+    margin-top: 15px;
+    color: var(--text-secondary);
+}
+
+main {
+    padding: 80px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Estilos de la Línea del Tiempo */
+.timeline-container {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.timeline h2 {
+    color: var(--text-light);
+    margin-bottom: 50px;
+    font-size: 2.5em;
+    font-weight: 600;
+}
+
+.timeline {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    margin: 0 10px;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--text-secondary);
+    z-index: 1;
+    transform: translateY(-50%);
+}
+
+.timeline-event {
+    position: relative;
+    z-index: 2;
+    background-color: var(--secondary-dark);
+    color: var(--accent-color);
+    border: 3px solid var(--accent-color);
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.4em;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.5);
+}
+
+.timeline-event:hover {
+    background-color: var(--accent-color);
+    color: var(--primary-dark);
+    transform: scale(1.2) translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 188, 212, 0.8);
+}
+
+/* Estilos de la Ventana Modal (Emergente) */
+.modal {
+    display: none; /* Debería estar oculto por defecto */
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    padding-top: 100px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* LA SOLUCIÓN DEFINITIVA PARA HACERLO VISIBLE: */
+.modal.active {
+    display: block !important; /* Forzamos la visibilidad con !important */
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--secondary-dark);
+    margin: 3% auto;
+    padding: 40px;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px 5px var(--shadow-color);
+    position: relative;
+    border-left: 5px solid var(--accent-color);
+    
+    /* SOLUCIÓN FINAL PARA EL COLOR DEL TEXTO: */
+    color: var(--text-light) !important; 
+    
+    transform: translateY(50px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal.active .modal-content {
+    transform: translateY(0);
+}
+
+/* Aseguramos que los párrafos y el texto interior sean claros */
+.modal-content p, .modal-content strong, .modal-content h3 {
+    color: var(--text-light) !important;
+}
+
+.modal-content h3 {
+    color: var(--accent-color) !important; /* El título debe tener el color de acento */
+    font-size: 2.2em;
+    font-weight: 800;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--text-secondary);
+}
+
+
+/* --- Estilos para la Inclusión de Imágenes en los Modales --- */
+.modal-image-placeholder {
+    margin: 25px 0; /* Espacio antes y después de la imagen */
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid var(--secondary-dark); /* Separador sutil */
+    border-bottom: 1px solid var(--secondary-dark);
+}
+
+.modal-image-placeholder img {
+    max-width: 100%; /* Asegura que la imagen nunca exceda el ancho del modal */
+    height: auto; /* Mantiene la proporción */
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px; /* Bordes redondeados */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Estilo para el botón de cerrar */
+.close-btn {
+    color: var(--text-secondary);
+    float: right;
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--accent-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Media Queries para adaptabilidad (Responsivo) */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+        letter-spacing: 3px;
+    }
+    
+    .timeline {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        gap: 40px; 
+        padding-bottom: 40px; 
+    }
+
+    .timeline-event {
+        flex-shrink: 0;
+        width: 80px;
+        height: 80px;
+        font-size: 1.1em;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 30px;
+    }
+    
+    .modal-content h3 {
+        font-size: 1.8em;
+    }
+
+}
